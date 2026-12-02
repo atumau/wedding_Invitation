@@ -1,0 +1,47 @@
+:root {
+  /* Royal Obsidian & Velvet Plum Surfaces */
+  --bg-void: #060408;
+  --bg-obsidian: #0c0810;
+  --bg-velvet: #150e1c;
+  --bg-plum: #211428;
+  --bg-garnet: #3a1226;
+
+  /* Glass Surfaces */
+  --glass-bg: rgba(20, 14, 27, 0.72);
+  --glass-bg-strong: rgba(14, 9, 19, 0.86);
+  --glass-border: rgba(226, 187, 102, 0.28);
+  --glass-border-strong: rgba(244, 214, 138, 0.52);
+
+  /* Burnished Champagne Gold Palette */
+  --gold-100: #fff6da;
+  --gold-200: #f4df9e;
+  --gold-300: #e2be69;
+  --gold-400: #c89b3c;
+  --gold-500: #9f7524;
+  --gold-glow: rgba(226, 190, 105, 0.32);
+
+  /* Editorial Text Ink */
+  --ink-primary: #fbf3e4;
+  --ink-secondary: #d7c7ae;
+  --ink-muted: #9f8f7c;
+  --rose-accent: #d97a8e;
+
+  /* Typography */
+  --serif: 'Palatino Linotype', 'Book Antiqua', 'Didot', 'Bodoni MT', Georgia, serif;
+  --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Radii, Shadows & Motion */
+  --radius-xl: 26px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow-gold: 0 14px 38px rgba(0, 0, 0, 0.55), 0 0 28px rgba(212, 175, 55, 0.14);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.65);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layering */
+  --z-bg: 0;
+  --z-particles: 2;
+  --z-content: 5;
+  --z-hud: 20;
+  --z-toast: 40;
+}
