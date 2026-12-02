@@ -3,9 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { EffectCreative } from 'swiper/modules';
 import 'swiper/css';
-import 'swiper/css/effect-creative';
 
 import {
   CouplePhoto,
@@ -13,7 +11,6 @@ import {
   weddingPhotos,
 } from '@/data/weddingConfig';
 import { useAudio } from '@/hooks/useAudio';
-import { useCountdown } from '@/hooks/useCountdown';
 import { useStepNavigation } from '@/hooks/useStepNavigation';
 import { GoldenAmbience } from '@/components/ui/GoldenAmbience';
 import { TopHud } from '@/components/ui/TopHud';
@@ -52,7 +49,6 @@ export function WeddingApp() {
   const { step, go, handleSwiperInit, handleSlideChange } = useStepNavigation(
     STEP_NAMES.length
   );
-  const countdown = useCountdown(wedding.baraatTargetISO);
   const audio = useAudio(wedding.music);
 
   // Keep cover photo deterministic to prevent post-hydration image flash; randomize slides 2–8 per session
@@ -116,25 +112,11 @@ export function WeddingApp() {
 
         <Swiper
           className="app-swiper"
-          modules={[EffectCreative]}
-          effect="creative"
-          creativeEffect={{
-            prev: {
-              shadow: true,
-              translate: ['-28%', 0, -140],
-              opacity: 0.35,
-              scale: 0.92,
-            },
-            next: {
-              translate: ['100%', 0, 0],
-              opacity: 1,
-            },
-          }}
-          speed={520}
+          speed={440}
           grabCursor
-          touchRatio={1.1}
-          resistanceRatio={0.65}
-          threshold={8}
+          touchRatio={1.08}
+          resistanceRatio={0.7}
+          threshold={6}
           onSwiper={handleSwiperInit}
           onSlideChange={(swiper) => {
             handleSlideChange(swiper);
@@ -142,47 +124,37 @@ export function WeddingApp() {
           }}
         >
           <SwiperSlide>
-            <CoverSlide
-              photo={sectionPhotos[0]}
-              onUnlock={handleUnlock}
-              isActive={step === 0}
-            />
+            <CoverSlide photo={sectionPhotos[0]} onUnlock={handleUnlock} />
           </SwiperSlide>
 
           <SwiperSlide>
-            <BlessingsSlide photo={sectionPhotos[1]} isActive={step === 1} />
+            <BlessingsSlide photo={sectionPhotos[1]} />
           </SwiperSlide>
 
           <SwiperSlide>
             <CoupleSlide
-              groomPhoto={sectionPhotos[2]}
-              bridePhoto={sectionPhotos[3]}
-              isActive={step === 2}
+              groomPhoto={wedding.groomPortrait}
+              bridePhoto={wedding.bridePortrait}
             />
           </SwiperSlide>
 
           <SwiperSlide>
             <StorySlide
               primaryPhoto={sectionPhotos[4]}
-              secondaryPhoto={sectionPhotos[6]}
-              isActive={step === 3}
+              secondaryPhoto={sectionPhotos[2]}
             />
           </SwiperSlide>
 
           <SwiperSlide>
-            <CelebrationsSlide bannerPhoto={sectionPhotos[5]} isActive={step === 4} />
+            <CelebrationsSlide bannerPhoto={sectionPhotos[5]} />
           </SwiperSlide>
 
           <SwiperSlide>
-            <VenueSlide isActive={step === 5} />
+            <VenueSlide />
           </SwiperSlide>
 
           <SwiperSlide>
-            <CountdownSlide
-              photo={sectionPhotos[6]}
-              countdown={countdown}
-              isActive={step === 6}
-            />
+            <CountdownSlide photo={sectionPhotos[6]} />
           </SwiperSlide>
 
           <SwiperSlide>
@@ -191,7 +163,6 @@ export function WeddingApp() {
               onCelebrate={handleCelebrate}
               onRestart={() => go(0)}
               blessingsCount={blessingsCount}
-              isActive={step === 7}
             />
           </SwiperSlide>
         </Swiper>

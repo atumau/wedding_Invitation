@@ -13,23 +13,16 @@ import {
   wedding,
 } from '@/data/weddingConfig';
 import { downloadIcs, googleCalendarUrl } from '@/lib/calendar';
-import { CountdownValues } from '@/hooks/useCountdown';
+import { useCountdown } from '@/hooks/useCountdown';
 import { SlideToOpen } from '@/components/ui/SlideToOpen';
-
-interface SlideMotionProps {
-  isActive: boolean;
-}
-
-const activeTransition = {
-  duration: 0.45,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
 
 export function CoverSlide({
   photo,
   onUnlock,
-  isActive,
-}: SlideMotionProps & { photo: CouplePhoto; onUnlock: () => void }) {
+}: {
+  photo: CouplePhoto;
+  onUnlock: () => void;
+}) {
   return (
     <section className="slide-view cover-slide">
       <div className="cover-bg">
@@ -38,7 +31,7 @@ export function CoverSlide({
           alt={photo.alt}
           fill
           priority
-          sizes="(max-width: 768px) 100vw, 440px"
+          sizes="(max-width: 768px) 100vw, 432px"
           placeholder="blur"
           blurDataURL={photo.blurDataURL}
           style={{ objectFit: 'cover', objectPosition: photo.objectPosition }}
@@ -47,11 +40,7 @@ export function CoverSlide({
         <div className="cover-bg__scrim" />
       </div>
 
-      <motion.div
-        className="cover-content"
-        animate={{ scale: isActive ? 1 : 0.97 }}
-        transition={activeTransition}
-      >
+      <div className="cover-content">
         <div className="crest-wrap">
           <svg className="crest-ring" viewBox="0 0 120 120" aria-hidden="true">
             <circle
@@ -67,7 +56,7 @@ export function CoverSlide({
               cx="60"
               cy="60"
               r="46"
-              fill="rgba(14, 9, 19, 0.55)"
+              fill="rgba(14, 9, 19, 0.58)"
               stroke="rgba(226, 190, 105, 0.85)"
               strokeWidth="1.2"
             />
@@ -98,15 +87,12 @@ export function CoverSlide({
         <div className="cover-footer">
           <SlideToOpen onUnlock={onUnlock} />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
-export function BlessingsSlide({
-  photo,
-  isActive,
-}: SlideMotionProps & { photo: CouplePhoto }) {
+export function BlessingsSlide({ photo }: { photo: CouplePhoto }) {
   return (
     <section className="slide-view blessings-slide">
       <div className="ambient-backdrop">
@@ -114,25 +100,21 @@ export function BlessingsSlide({
           src={photo.src}
           alt=""
           fill
-          sizes="440px"
+          sizes="432px"
           style={{ objectFit: 'cover', objectPosition: photo.objectPosition }}
           className="ambient-backdrop__img"
         />
         <div className="ambient-backdrop__scrim" />
       </div>
 
-      <motion.div
-        className="slide-body blessings-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body blessings-body">
         <div className="arch-portrait">
           <div className="arch-portrait__frame">
             <Image
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(max-width: 768px) 62vw, 260px"
+              sizes="(max-width: 768px) 60vw, 240px"
               placeholder="blur"
               blurDataURL={photo.blurDataURL}
               style={{ objectFit: 'cover', objectPosition: photo.objectPosition }}
@@ -155,7 +137,7 @@ export function BlessingsSlide({
           <div className="verse-card__rule" />
           <p className="verse-card__invite">{wedding.invitation}</p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -163,15 +145,13 @@ export function BlessingsSlide({
 export function CoupleSlide({
   groomPhoto,
   bridePhoto,
-  isActive,
-}: SlideMotionProps & { groomPhoto: CouplePhoto; bridePhoto: CouplePhoto }) {
+}: {
+  groomPhoto: CouplePhoto;
+  bridePhoto: CouplePhoto;
+}) {
   return (
     <section className="slide-view couple-slide">
-      <motion.div
-        className="slide-body couple-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body couple-body">
         <div className="slide-header">
           <p className="eyebrow-gold">Two Families · One Sacred Union</p>
           <h2 className="section-heading display-serif gold-shimmer">
@@ -202,7 +182,7 @@ export function CoupleSlide({
           </article>
 
           <div className="couple-crest" aria-hidden="true">
-            <span className="display-serif gold-shimmer">&amp;</span>
+            <span className="display-serif gold-static">&amp;</span>
           </div>
 
           <article className="gold-glass person-card person-card--bride">
@@ -231,7 +211,7 @@ export function CoupleSlide({
           <span className="eyebrow-gold">With Loving Blessings Of</span>
           <p>{wedding.couple.groomGrandparents}</p>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -239,8 +219,10 @@ export function CoupleSlide({
 export function StorySlide({
   primaryPhoto,
   secondaryPhoto,
-  isActive,
-}: SlideMotionProps & { primaryPhoto: CouplePhoto; secondaryPhoto: CouplePhoto }) {
+}: {
+  primaryPhoto: CouplePhoto;
+  secondaryPhoto: CouplePhoto;
+}) {
   const [swapped, setSwapped] = useState(false);
   const front = swapped ? secondaryPhoto : primaryPhoto;
   const back = swapped ? primaryPhoto : secondaryPhoto;
@@ -265,11 +247,7 @@ export function StorySlide({
 
   return (
     <section className="slide-view story-slide">
-      <motion.div
-        className="slide-body story-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body story-body">
         <div className="slide-header">
           <p className="eyebrow-gold">Written in the Stars</p>
           <h2 className="section-heading display-serif gold-shimmer">Our Journey</h2>
@@ -333,22 +311,15 @@ export function StorySlide({
             </div>
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
-export function CelebrationsSlide({
-  bannerPhoto,
-  isActive,
-}: SlideMotionProps & { bannerPhoto: CouplePhoto }) {
+export function CelebrationsSlide({ bannerPhoto }: { bannerPhoto: CouplePhoto }) {
   return (
     <section className="slide-view events-slide">
-      <motion.div
-        className="slide-body events-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body events-body">
         <div className="events-hero">
           <Image
             src={bannerPhoto.src}
@@ -388,7 +359,7 @@ export function CelebrationsSlide({
                     </span>
                     {isMain && <span className="featured-tag">Main Event</span>}
                   </div>
-                  <h3 className="display-serif gold-shimmer">{event.name}</h3>
+                  <h3 className="display-serif gold-static">{event.name}</h3>
                   <p className="ceremony-card__time">{formatEventTime(event)}</p>
                   <p className="ceremony-card__venue">{formatEventVenue(event)}</p>
                   <span className="ceremony-card__attire">
@@ -407,19 +378,15 @@ export function CelebrationsSlide({
             );
           })}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
-export function VenueSlide({ isActive }: SlideMotionProps) {
+export function VenueSlide() {
   return (
     <section className="slide-view venue-slide">
-      <motion.div
-        className="slide-body venue-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body venue-body">
         <div className="slide-header">
           <p className="eyebrow-gold">Find Your Way</p>
           <h2 className="section-heading display-serif gold-shimmer">
@@ -431,10 +398,10 @@ export function VenueSlide({ isActive }: SlideMotionProps) {
           <div className="venue-map-box swiper-no-swiping">
             <iframe
               className="venue-map-iframe"
-              title="Prem Vatika, Bypass, Samhai, Mansurabad, Prayagraj map"
+              title="Prem Vatika guest house map"
               src={getVenueEmbedMapUrl()}
               loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
+              referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
             />
           </div>
@@ -456,7 +423,7 @@ export function VenueSlide({ isActive }: SlideMotionProps) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Open Google Maps
+                Open Maps
               </a>
               <a
                 className="gold-outline-btn"
@@ -464,21 +431,18 @@ export function VenueSlide({ isActive }: SlideMotionProps) {
                 target="_blank"
                 rel="noreferrer"
               >
-                Get Directions
+                Directions
               </a>
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
 
-export function CountdownSlide({
-  photo,
-  countdown,
-  isActive,
-}: SlideMotionProps & { photo: CouplePhoto; countdown: CountdownValues }) {
+export function CountdownSlide({ photo }: { photo: CouplePhoto }) {
+  const countdown = useCountdown(wedding.baraatTargetISO);
   const units = [
     { label: 'Hours', val: countdown.hours },
     { label: 'Minutes', val: countdown.minutes },
@@ -492,18 +456,14 @@ export function CountdownSlide({
           src={photo.src}
           alt=""
           fill
-          sizes="440px"
+          sizes="432px"
           style={{ objectFit: 'cover', objectPosition: photo.objectPosition }}
           className="ambient-backdrop__img"
         />
         <div className="ambient-backdrop__scrim ambient-backdrop__scrim--deep" />
       </div>
 
-      <motion.div
-        className="slide-body countdown-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body countdown-body">
         <div className="slide-header">
           <p className="eyebrow-gold">Until the Baraat Sets Off</p>
           <h2 className="section-heading display-serif gold-shimmer">
@@ -514,17 +474,17 @@ export function CountdownSlide({
         <div className="astrolabe">
           <div className="astrolabe__ring astrolabe__ring--outer" />
           <div className="astrolabe__ring astrolabe__ring--inner" />
-          <div className="astrolabe__core gold-glass">
+          <div className="astrolabe__core">
             <span className="astrolabe__lotus">❀</span>
             {countdown.isOver ? (
-              <strong className="astrolabe__done display-serif gold-shimmer">
+              <strong className="astrolabe__done display-serif gold-static">
                 Shubh
                 <br />
                 Vivah!
               </strong>
             ) : (
               <>
-                <strong className="astrolabe__days display-serif gold-shimmer">
+                <strong className="astrolabe__days display-serif gold-static">
                   {countdown.ready ? countdown.days : '—'}
                 </strong>
                 <span className="astrolabe__label">Days Remaining</span>
@@ -535,8 +495,8 @@ export function CountdownSlide({
 
         <div className="countdown-tiles">
           {units.map((u) => (
-            <div className="gold-glass countdown-tile" key={u.label}>
-              <b className="display-serif gold-shimmer">
+            <div className="solid-gold-card countdown-tile" key={u.label}>
+              <b className="display-serif gold-static">
                 {countdown.ready ? String(u.val).padStart(2, '0') : '00'}
               </b>
               <small>{u.label}</small>
@@ -544,14 +504,14 @@ export function CountdownSlide({
           ))}
         </div>
 
-        <div className="gold-glass milestone-strip">
+        <div className="solid-gold-card milestone-strip">
           <span>Dec 4 · 11 AM</span>
           <i>✦</i>
           <span>Dec 5 · 6 PM</span>
           <i>✦</i>
           <span>Dec 6 · 9 AM</span>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
@@ -561,8 +521,7 @@ export function FinaleSlide({
   onCelebrate,
   onRestart,
   blessingsCount,
-  isActive,
-}: SlideMotionProps & {
+}: {
   photo: CouplePhoto;
   onCelebrate: () => void;
   onRestart: () => void;
@@ -591,11 +550,7 @@ export function FinaleSlide({
 
   return (
     <section className="slide-view finale-slide">
-      <motion.div
-        className="slide-body finale-body"
-        animate={{ scale: isActive ? 1 : 0.985 }}
-        transition={activeTransition}
-      >
+      <div className="slide-body finale-body">
         <div className="finale-portrait">
           <div className="finale-portrait__halo" />
           <div className="finale-portrait__circle">
@@ -603,7 +558,7 @@ export function FinaleSlide({
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="180px"
+              sizes="160px"
               placeholder="blur"
               blurDataURL={photo.blurDataURL}
               style={{ objectFit: 'cover', objectPosition: photo.objectPosition }}
@@ -646,16 +601,16 @@ export function FinaleSlide({
               className="gold-outline-btn"
               onClick={handleShare}
             >
-              {sharedMsg || 'Share Invitation'}
+              {sharedMsg || 'Share Invite'}
             </button>
           </div>
 
           <button
             type="button"
-            className="gold-glass blessing-btn"
+            className="solid-gold-card blessing-btn"
             onClick={onCelebrate}
           >
-            <span className="blessing-btn__spark">✨</span>
+            <span>✨</span>
             <span>
               Shower Your Blessings
               {blessingsCount > 0 ? ` (${blessingsCount})` : ''}
@@ -669,7 +624,7 @@ export function FinaleSlide({
             Return to Entrance
           </button>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

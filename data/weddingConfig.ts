@@ -89,6 +89,30 @@ export const weddingPhotos: CouplePhoto[] = [
   },
 ];
 
+export const dulhaPortrait: CouplePhoto = {
+  id: 'dulha-solo',
+  src: '/images/dulha-portrait.jpg',
+  alt: 'Ashutosh Gupta, the groom, in a deep plum bandhgala sherwani',
+  width: 900,
+  height: 1205,
+  objectPosition: '50% 18%',
+  blurDataURL:
+    'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAA8KCw0LCQ8NDA0REA8RFiUYFhQUFi0gIhslNS84NzQvNDM7QlVIOz9QPzM0SmRLUFdaX2BfOUdob2dcblVdX1v/2wBDARARERYTFisYGCtbPTQ9W1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1v/wAARCAAVABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmbdQJYRGyzNhlRdpwBnksO2ASKt7pbiQ2t0weVB8jc4I55B9eT+mKywdrlkJU9Rzk9uc1PbXstu43PlWbk4AP4HFY8jSujVu5UU/vCB0AFJI7blXPGelFFbEn/9k=',
+  caption: 'Chiranjeev Ashutosh Gupta',
+};
+
+export const dulhanPortrait: CouplePhoto = {
+  id: 'dulhan-solo',
+  src: '/images/dulhan-portrait.jpg',
+  alt: 'Khushi Gupta, the bride, in blush crystal-embroidered lehenga',
+  width: 900,
+  height: 1205,
+  objectPosition: '50% 18%',
+  blurDataURL:
+    'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAA8KCw0LCQ8NDA0REA8RFiUYFhQUFi0gIhslNS84NzQvNDM7QlVIOz9QPzM0SmRLUFdaX2BfOUdob2dcblVdX1v/2wBDARARERYTFisYGCtbPTQ9W1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1v/wAARCAAVABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDlZF+yTxW9vEjTPjJIyfakuLTfM8E0Sw3UfPB+V609F02XUJ/7ReYRFZQVCrknb1+g7VJrOmvBcm/Nxu2uCUYYwvTr6Vjexva5o+HFaHTrMo/+tiOeO+c5pNYBuPNjdvlS3YdOtFFJ7miS5T//2Q==',
+  caption: 'Ayushmati Kumari Khushi Gupta',
+};
+
 export const wedding = {
   couple: {
     headline: 'Ashutosh Gupta & Khushi Gupta',
@@ -121,9 +145,9 @@ export const wedding = {
     name: 'Prem Vatika',
     address: 'Bypass, Samhai, Mansurabad, Prayagraj',
     baraatStart: 'Riddhi Furniture (6:00 PM IST · Dec 5)',
-    mapsUrl: '',
-    latitude: 25.4358,
-    longitude: 81.8463,
+    mapsUrl: 'https://maps.google.com/?q=25.5863619,81.677742',
+    latitude: 25.586362,
+    longitude: 81.677742,
   },
   events: [
     {
@@ -162,6 +186,8 @@ export const wedding = {
   ],
   photos: weddingPhotos,
   heroPhoto: weddingPhotos[0],
+  groomPortrait: dulhaPortrait,
+  bridePortrait: dulhanPortrait,
   music: '/audio/aaj-se-teri.mp3',
   musicTitle: 'Aaj Se Teri',
   thankYou:
@@ -202,15 +228,11 @@ export function getVenueMapsUrl(): string {
 }
 
 export function getVenueEmbedMapUrl(): string {
-  return `https://maps.google.com/maps?q=${encodeURIComponent(
-    `${wedding.venue.name}, ${wedding.venue.address}`
-  )}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+  return 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.558183190858!2d81.67774197361273!3d25.58636191583151!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399ad19a4f3aa01d%3A0xb3e4fd9eeb4aa2d8!2sPrem%20Vatika%20gest%20house!5e0!3m2!1sen!2sin!4v1796237888118!5m2!1sen!2sin';
 }
 
 export function getVenueDirectionsUrl(): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-    `${wedding.venue.name}, ${wedding.venue.address}`
-  )}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${wedding.venue.latitude},${wedding.venue.longitude}`;
 }
 
 /**
